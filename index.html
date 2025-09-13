@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CM ⇄ INCH Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 50px;
+      background: #f4f4f9;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+    input {
+      padding: 8px;
+      margin: 10px;
+      width: 150px;
+    }
+    button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>CM ⇄ INCH Converter</h2>
+    <input type="number" id="cm" placeholder="Centimeters" oninput="cmToInch()">
+    <br>
+    <input type="number" id="inch" placeholder="Inches" oninput="inchToCm()">
+    <br><br>
+    <button onclick="clearFields()">Clear</button>
+  </div>
+
+  <script>
+    function cmToInch() {
+      let cm = document.getElementById("cm").value;
+      document.getElementById("inch").value = (cm / 2.54).toFixed(2);
+    }
+    function inchToCm() {
+      let inch = document.getElementById("inch").value;
+      document.getElementById("cm").value = (inch * 2.54).toFixed(2);
+    }
+    function clearFields() {
+      document.getElementById("cm").value = "";
+      document.getElementById("inch").value = "";
+    }
+  </script>
+</body>
+</html>
